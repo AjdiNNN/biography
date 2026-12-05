@@ -5,7 +5,7 @@
         index="02"
         eyebrow="Experience"
         title="Where I've built games"
-        lede="Four studios, from freelance mobile games and an open-world fitness game to live-ops features in a rewards app played every day."
+        lede="Four studios, from freelance mobile games and an open-world fitness game to live-ops features in a mobile rewards app."
       />
 
       <ol class="timeline">
@@ -56,9 +56,11 @@
               <div class="tags">
                 <span v-for="tag in job.tags" :key="tag" class="tag">{{ tag }}</span>
               </div>
-              <a v-if="job.link" :href="job.link.url" target="_blank" rel="noopener" class="job-link">
-                {{ job.link.label }} <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-              </a>
+              <div v-if="job.links" class="job-links">
+                <a v-for="link in job.links" :key="link.url" :href="link.url" target="_blank" rel="noopener" class="job-link">
+                  <i :class="link.icon" aria-hidden="true"></i> {{ link.label }}
+                </a>
+              </div>
             </footer>
           </article>
         </li>
@@ -303,6 +305,12 @@ import { experience } from '../data/profile'
   border-top: 1px solid var(--border);
 }
 
+.job-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
 .job-link {
   display: inline-flex;
   align-items: center;
@@ -315,7 +323,7 @@ import { experience } from '../data/profile'
 }
 
 .job-link i {
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .job-link:hover {

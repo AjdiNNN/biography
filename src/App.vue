@@ -5,7 +5,6 @@
     <HeroSection />
     <AboutSection />
     <ExperienceSection />
-    <AiSection />
     <SkillsSection />
     <PortfolioSection />
     <BackgroundSection />
@@ -19,7 +18,6 @@ import Navigation from './components/Navigation.vue'
 import HeroSection from './components/HeroSection.vue'
 import AboutSection from './components/AboutSection.vue'
 import ExperienceSection from './components/ExperienceSection.vue'
-import AiSection from './components/AiSection.vue'
 import SkillsSection from './components/SkillsSection.vue'
 import PortfolioSection from './components/PortfolioSection.vue'
 import BackgroundSection from './components/BackgroundSection.vue'

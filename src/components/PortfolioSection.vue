@@ -2,10 +2,10 @@
   <section id="portfolio" class="section">
     <div class="container">
       <SectionHeader
-        index="05"
+        index="04"
         eyebrow="Portfolio"
         title="Selected work"
-        lede="A look at Rolla, a game on Steam, and 3D models from my freelance years."
+        lede="The apps I work on today, Rolla World, a game on Steam, and 3D models from my freelance years."
       />
 
       <div class="tabs" role="tablist" aria-label="Portfolio" v-reveal>
@@ -28,31 +28,33 @@
       </div>
 
       <div
-        v-if="activeTab === 'rolla'"
-        id="panel-rolla"
+        v-if="activeProject"
+        :id="`panel-${activeProject.id}`"
+        :key="activeProject.id"
         class="panel"
         role="tabpanel"
-        aria-labelledby="tab-rolla"
+        :aria-labelledby="`tab-${activeProject.id}`"
       >
-        <div v-if="portfolio.rolla.youtubeId" class="video">
+        <div v-if="activeProject.youtubeId" class="video">
           <iframe
-            :src="`https://www.youtube-nocookie.com/embed/${portfolio.rolla.youtubeId}?rel=0&modestbranding=1`"
-            title="Rolla World (beta): first test ride"
+            :src="`https://www.youtube-nocookie.com/embed/${activeProject.youtubeId}?rel=0&modestbranding=1`"
+            :title="`${activeProject.title} video`"
             loading="lazy"
             allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowfullscreen
           ></iframe>
         </div>
         <article v-else class="project card">
-          <img src="/rollaapp_logo.jpg" alt="Rolla logo" width="88" height="88" />
+          <img :src="activeProject.image" :alt="`${activeProject.title} icon`" width="96" height="96" />
           <div>
-            <h3>Rolla</h3>
-            <p>{{ portfolio.rolla.summary }}</p>
+            <span v-if="activeProject.platform" class="platform">{{ activeProject.platform }}</span>
+            <h3>{{ activeProject.title }}</h3>
+            <p>{{ activeProject.summary }}</p>
             <div class="tags">
-              <span v-for="tag in portfolio.rolla.tags" :key="tag" class="tag">{{ tag }}</span>
+              <span v-for="tag in activeProject.tags" :key="tag" class="tag">{{ tag }}</span>
             </div>
-            <a :href="portfolio.rolla.url" target="_blank" rel="noopener" class="btn">
-              Visit rolla.app <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            <a :href="activeProject.link.url" target="_blank" rel="noopener" class="btn">
+              <i :class="activeProject.link.icon" aria-hidden="true"></i> {{ activeProject.link.label }}
             </a>
           </div>
         </article>
@@ -100,29 +102,36 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import SectionHeader from './SectionHeader.vue'
 import { portfolio } from '../data/profile'
 
 const tabs = [
-  { id: 'rolla', label: 'Rolla', image: '/rollaapp_logo.jpg' },
+  ...portfolio.projects.map((project) => ({ id: project.id, label: project.tab, image: project.image })),
   { id: 'steam', label: 'Steam', icon: 'fa-brands fa-steam' },
   { id: 'sketchfab', label: '3D models', icon: 'fa-solid fa-cube' },
 ]
 
-const activeTab = ref('rolla')
+const activeTab = ref(tabs[0].id)
+const activeProject = computed(() => portfolio.projects.find((project) => project.id === activeTab.value))
 </script>
 
 <style scoped>
 .tabs {
   display: inline-flex;
-  flex-wrap: wrap;
+  max-width: 100%;
   gap: 4px;
   margin-bottom: 28px;
   padding: 5px;
+  overflow-x: auto;
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--surface);
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
 }
 
 .tab {
@@ -137,6 +146,8 @@ const activeTab = ref('rolla')
   color: var(--text-muted);
   font-size: 15px;
   font-weight: 500;
+  white-space: nowrap;
+  flex: none;
   cursor: pointer;
   transition: color 0.2s ease, background-color 0.2s ease;
 }
@@ -190,16 +201,27 @@ const activeTab = ref('rolla')
   gap: 28px;
   padding: 32px;
   background:
-    radial-gradient(600px 260px at 0% 0%, rgba(52, 211, 153, 0.08), transparent 70%),
+    radial-gradient(600px 260px at 0% 0%, rgba(255, 107, 53, 0.08), transparent 70%),
     var(--surface);
 }
 
 .project img {
   flex: none;
-  width: 88px;
-  height: 88px;
+  width: 96px;
+  height: 96px;
   border-radius: 22px;
   object-fit: cover;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+.platform {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 .project h3 {
@@ -297,6 +319,10 @@ const activeTab = ref('rolla')
 @media (max-width: 600px) {
   .sketchfab-grid {
     grid-template-columns: 1fr;
+  }
+
+  .tabs {
+    display: flex;
   }
 
   .tab {

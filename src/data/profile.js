@@ -10,7 +10,7 @@ export const profile = {
   birthDate: import.meta.env.VITE_BIRTH_DATE,
   unitySince: '2017-12-01',
   headline:
-    'I build games and live-ops features in Unity, from gameplay systems and shaders to the reward loops players come back for. Right now I build BestPlay at Bluetile, with Claude Code as part of my daily workflow.',
+    'I build games and live-ops features in Unity, from gameplay systems and shaders to the reward loops players come back for. Right now I build BestPlay at Bluetile.',
   socials: [
     { label: 'GitHub', url: 'https://github.com/AjdiNNN', icon: 'fa-brands fa-github' },
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/ajdin-huki%C4%87-720243203/', icon: 'fa-brands fa-linkedin-in' },
@@ -32,7 +32,6 @@ export function yearsSince(dateString) {
 export const navLinks = [
   { id: 'about', label: 'About' },
   { id: 'experience', label: 'Experience' },
-  { id: 'ai', label: 'AI workflow' },
   { id: 'skills', label: 'Skills' },
   { id: 'portfolio', label: 'Portfolio' },
   { id: 'contact', label: 'Contact' },
@@ -57,51 +56,54 @@ export const experience = [
     mark: 'BP',
     current: true,
     summary:
-      'BestPlay is a play-and-earn rewards app for iOS and Android: people earn cash and vouchers by playing games and completing tasks. I build live-ops features end to end on its Unity 6 / IL2CPP codebase, covering backend integration, native push notifications and the reward moments players see, plus the tools the team builds them with.',
+      'Bluetile builds BestPlay, a mobile rewards app on Android and iOS (where it ships as Playtest Pro). I work across its Unity 6 / IL2CPP client: features end to end, backend integration, native plugins, performance and editor tooling.',
     highlights: [
       {
-        icon: 'fa-solid fa-sack-dollar',
-        title: 'Cashpot live event',
-        text: 'A recurring prize-pool event, end to end: event screens, progress with particle VFX, rewarded-ad boosters with pacing and cooldowns, a claim flow with cash flights, pushes and deep links. Events are re-themed remotely from theme packs, and an editor exporter gives the backend Theme Creator its live screen previews.',
+        icon: 'fa-solid fa-server',
+        title: 'Server-driven features',
+        text: 'Time-limited events and progression systems built end to end: REST API integration, lifecycles modelled as state machines, configuration through Remote Config, runtime-downloaded themes with localization overrides, push notifications and deep-link routing.',
       },
       {
-        icon: 'fa-solid fa-ranking-star',
-        title: 'Weekly leaderboards',
-        text: 'API layer and system, avatar picker, animated medals and rank changes, a pinned user row that follows the scroll, result and claim popups, and new native Android push notification types.',
+        icon: 'fa-solid fa-layer-group',
+        title: 'Reward & animation pipeline',
+        text: 'Re-architected the reward pipeline around the backend as the single source of truth: an async queue with idempotent claims, ordered animation playback, and race-free handling of coroutines, app resume and screen changes.',
       },
       {
-        icon: 'fa-solid fa-fire',
-        title: 'Daily streaks & goals',
-        text: 'A streak system with unlock timers, claim and recovery flows, cash and star rewards, push notifications, and home screen sections that can be A/B tested through Remote Config.',
+        icon: 'fa-solid fa-table-list',
+        title: 'UI engineering',
+        text: 'Pooled scroll lists with pinned rows, animated counters and transitions, particle-driven UI feedback with UIParticle and DOTween, and layouts that hold up across device sizes, safe areas and languages.',
       },
       {
-        icon: 'fa-solid fa-coins',
-        title: 'Reward pipeline rewrite',
-        text: 'Rebuilt the coin reward queue and balance animations so the backend is the single source of truth. This removed duplicate, stuck and racing rewards across tasks, offerwalls, goals and ads.',
+        icon: 'fa-solid fa-file-image',
+        title: 'Texture compression pipeline',
+        text: 'Server-side KTX2 (Basis Universal) compression for remote images on a containerized Node.js service, with client-side transcoding, caching, HTTP revalidation and PNG fallback. Smaller downloads and less GPU memory.',
       },
       {
-        icon: 'fa-solid fa-bolt',
-        title: 'KTX2 image pipeline',
-        text: 'A Cloud Run service (Node.js, Docker) converts every uploaded image to GPU-compressed KTX2. The client derives and decodes it, falls back to PNG when needed, and so downloads less and uses less memory for every remote image.',
+        icon: 'fa-solid fa-mobile-screen',
+        title: 'Native iOS & Android',
+        text: 'Custom notification layouts in a native Android plugin, iOS keyboard content types and autofill through a native bridge, foreground notification handling, and Android 16 KB page-size compliance for native libraries.',
       },
       {
-        icon: 'fa-solid fa-wallet',
-        title: 'Payouts & cashout',
-        text: 'Tremendous payout integration, searchable payout options, PayPal flows, localized transaction history, and native iOS keyboard types with email autocomplete.',
+        icon: 'fa-solid fa-plug',
+        title: 'Third-party integrations',
+        text: 'Payout provider integrations end to end: API flows, web-based account linking, searchable provider lists and localized transaction history.',
       },
       {
         icon: 'fa-solid fa-gauge-high',
-        title: 'Performance & polish',
-        text: 'Smoother home scrolling and frame pacing, 120 Hz on Android, Android 16 KB page-size compliance, and a bottom navigation redesign A/B tested through Remote Config.',
+        title: 'Performance',
+        text: 'Frame pacing and smoother scrolling, 120 Hz on Android, sprite atlasing, and culling so only what is on screen animates.',
       },
       {
         icon: 'fa-solid fa-screwdriver-wrench',
-        title: 'Team tooling',
-        text: 'Editor tools for the team: a backend response mocking window with shareable presets, a toolbar preset selector, and a text overflow checker for 30+ languages.',
+        title: 'Editor tooling',
+        text: 'Unity editor tools for the team: a mock-server window that intercepts and merges backend responses with shareable presets, toolbar utilities, a localization overflow checker, and a UI exporter that renders layered screens for a web preview tool. Editor automation with Claude Code over MCP.',
       },
     ],
-    tags: ['Unity 6', 'C#', 'IL2CPP', 'iOS', 'Android', 'Firebase', 'Remote Config', 'AppLovin MAX', 'DOTween', 'UniTask', 'GCP Cloud Run', 'Node.js', 'Claude Code'],
-    link: { label: 'BestPlay on Google Play', url: 'https://play.google.com/store/apps/details?id=com.bestplay.app' },
+    tags: ['Unity 6', 'C#', 'IL2CPP', 'iOS', 'Android', 'Firebase', 'Remote Config', 'REST', 'UniTask', 'DOTween', 'Node.js', 'Docker', 'KTX2'],
+    links: [
+      { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.bestplay.app', icon: 'fa-brands fa-google-play' },
+      { label: 'App Store', url: 'https://apps.apple.com/app/playtest-pro-by-bestplay/id6503697761', icon: 'fa-brands fa-app-store-ios' },
+    ],
   },
   {
     company: 'Rolla',
@@ -117,7 +119,7 @@ export const experience = [
       'Automated build pipelines together with DevOps.',
     ],
     tags: ['Unity DOTS', 'HLSL', 'Shader Graph', 'Multiplayer', 'Profiling', 'CI/CD'],
-    link: { label: 'rolla.app', url: 'https://www.rolla.app/' },
+    links: [{ label: 'rolla.app', url: 'https://www.rolla.app/', icon: 'fa-solid fa-arrow-up-right-from-square' }],
   },
   {
     company: 'Black Top Games',
@@ -145,54 +147,15 @@ export const experience = [
       '3D modelling and UV mapping for game assets.',
     ],
     tags: ['Mobile', 'Casual games', '3D modelling'],
-    link: { label: 'themastergames.com', url: 'https://themastergames.com/' },
+    links: [{ label: 'themastergames.com', url: 'https://themastergames.com/', icon: 'fa-solid fa-arrow-up-right-from-square' }],
   },
 ]
-
-export const aiWorkflow = {
-  intro:
-    "At BestPlay, Claude Code is part of how I ship. I use it as a fast pair programmer that I direct and review: it reads the codebase, drives the Unity Editor and proposes changes. I own the design, read every diff, and check the result in the editor before it goes to review.",
-  principles: [
-    'Plans are approved before any file changes',
-    'Small diffs, each one reviewed by me',
-    'Verified in the live editor: compile, tests, screenshots',
-    'Root causes fixed, not symptoms patched',
-  ],
-  practices: [
-    {
-      icon: 'fa-solid fa-book-open',
-      title: 'Context as code',
-      text: 'I write and maintain per-feature CLAUDE.md guides (Cashpot, Streak, Notifications), so the agent, and every new teammate, learns how a feature is wired and where it breaks before touching it.',
-    },
-    {
-      icon: 'fa-brands fa-unity',
-      title: 'An agent inside the Unity Editor',
-      text: "Claude connects to the running editor over MCP and the Unity CLI. It inspects prefabs and scenes through Unity's own APIs, compiles, runs tests, enters Play Mode and captures screenshots to check UI changes.",
-    },
-    {
-      icon: 'fa-brands fa-figma',
-      title: 'Figma to Unity',
-      text: 'The weekly leaderboard screens started as Figma designs turned into Unity UI prefabs through an MCP pipeline. I then refined layout, fonts and states by hand.',
-    },
-    {
-      icon: 'fa-solid fa-users',
-      title: 'A shared setup for the team',
-      text: "I shared the Unity CLI skill and an allowlist of read-only commands with the team, so everyone's Claude Code drives the editor the same safe way.",
-    },
-    {
-      icon: 'fa-solid fa-code-pull-request',
-      title: 'Reviewed, then verified',
-      text: 'Pull requests get an automated Claude review next to human review. For bugs, I have Claude list competing hypotheses and rule them out against logs and git history.',
-    },
-  ],
-  tools: ['Claude Code', 'MCP', 'Unity CLI', 'Figma', 'GitHub Actions'],
-}
 
 export const unityExpertise = [
   {
     icon: 'fa-solid fa-tower-broadcast',
     title: 'Live-ops & monetization',
-    text: 'Remote Config feature flags and A/B tests, rewarded ads with pacing, push notifications and deep links, and analytics events for every feature.',
+    text: 'Server-driven features, Remote Config flags and A/B tests, ad mediation, push notifications, deep links and analytics instrumentation.',
   },
   {
     icon: 'fa-solid fa-globe',
@@ -207,7 +170,7 @@ export const unityExpertise = [
   {
     icon: 'fa-solid fa-pen-nib',
     title: 'UI & animation',
-    text: 'Animated UI systems, reward flows with particle feedback, and responsive layouts for every screen size and 30+ languages.',
+    text: 'Animated UI systems, particle-driven feedback, pooled scroll lists, and responsive layouts for every screen size and language.',
   },
   {
     icon: 'fa-solid fa-burst',
@@ -263,14 +226,43 @@ export const spokenLanguages = [
 ]
 
 export const portfolio = {
-  rolla: {
-    // "Rolla World (beta) - First test ride". Leave empty to show the project card instead.
-    youtubeId: '5R2oEmsb8as',
-    summary:
-      'An open-world running and cycling game built on Unity DOTS. I worked on vegetation and environment rendering, shaders, performance, multiplayer and build automation.',
-    url: 'https://www.rolla.app/',
-    tags: ['Unity DOTS', 'HLSL', 'Shader Graph', 'Multiplayer'],
-  },
+  // Each project gets a tab. A project with a youtubeId shows the video, otherwise a project card.
+  projects: [
+    {
+      id: 'bestplay',
+      title: 'BestPlay',
+      tab: 'BestPlay',
+      image: '/bestplay_logo.png',
+      platform: 'Android · Google Play',
+      summary:
+        'A mobile rewards app where players earn by playing games. I work on its Unity 6 / IL2CPP client: server-driven features, the reward and animation pipeline, native Android plugins, performance and editor tooling.',
+      tags: ['Unity 6', 'C#', 'IL2CPP', 'Android', 'Firebase'],
+      link: { label: 'View on Google Play', url: 'https://play.google.com/store/apps/details?id=com.bestplay.app', icon: 'fa-brands fa-google-play' },
+    },
+    {
+      id: 'playtestpro',
+      title: 'Playtest Pro by BestPlay',
+      tab: 'Playtest Pro',
+      image: '/playtestpro_logo.jpg',
+      platform: 'iOS · App Store',
+      summary:
+        'The iOS release of BestPlay, built from the same Unity codebase. On the iOS side I worked on native keyboard content types and autofill, foreground notification handling, and opening the mail app from Unity.',
+      tags: ['Unity 6', 'C#', 'IL2CPP', 'iOS', 'Native plugins'],
+      link: { label: 'View on the App Store', url: 'https://apps.apple.com/app/playtest-pro-by-bestplay/id6503697761', icon: 'fa-brands fa-app-store-ios' },
+    },
+    {
+      id: 'rolla',
+      title: 'Rolla World',
+      tab: 'Rolla',
+      image: '/rollaapp_logo.jpg',
+      // "Rolla World (beta) - First test ride". Leave empty to show the project card instead.
+      youtubeId: '5R2oEmsb8as',
+      summary:
+        'An open-world running and cycling game built on Unity DOTS. I worked on vegetation and environment rendering, shaders, performance, multiplayer and build automation.',
+      tags: ['Unity DOTS', 'HLSL', 'Shader Graph', 'Multiplayer'],
+      link: { label: 'Visit rolla.app', url: 'https://www.rolla.app/', icon: 'fa-solid fa-arrow-up-right-from-square' },
+    },
+  ],
   steamWidget: 'https://store.steampowered.com/widget/1555470/',
   sketchfab: [
     { title: 'Sink', id: '71ff5a9dc9b74f43923a88e1c5c03b8a' },

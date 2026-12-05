@@ -1,7 +1,7 @@
 <template>
   <section id="background" class="section">
     <div class="container">
-      <SectionHeader index="06" eyebrow="Background" title="Education & languages" />
+      <SectionHeader index="05" eyebrow="Background" title="Education & languages" />
 
       <div class="background-grid">
         <div class="column" v-reveal>

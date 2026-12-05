@@ -2,7 +2,7 @@
   <section id="contact" class="section">
     <div class="container">
       <SectionHeader
-        index="07"
+        index="06"
         eyebrow="Contact"
         lede="Have a role, a project or a question? Send a message and I'll get back to you."
       >

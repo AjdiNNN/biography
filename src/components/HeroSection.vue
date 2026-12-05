@@ -36,8 +36,8 @@
           <span>Live-ops features in Unity 6</span>
         </div>
         <div class="float-card ai">
-          <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
-          <span>Built with <strong>Claude Code</strong></span>
+          <i class="fa-brands fa-unity" aria-hidden="true"></i>
+          <span><strong>Unity 6</strong> · iOS & Android</span>
         </div>
       </div>
     </div>
@@ -62,7 +62,7 @@ const stats = computed(() => [
   { value: `${yearsSince(profile.unitySince)}+`, label: 'Years building with Unity' },
   { value: String(experience.length), label: 'Studios, from freelance to live-ops' },
   { value: 'Mobile + PC', label: 'Platforms shipped' },
-  { value: 'AI-native', label: 'Workflow with Claude Code' },
+  { value: 'Live-ops', label: 'Server-driven features in production' },
 ])
 </script>
 

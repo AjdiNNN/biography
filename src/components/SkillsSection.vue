@@ -2,7 +2,7 @@
   <section id="skills" class="section">
     <div class="container">
       <SectionHeader
-        index="04"
+        index="03"
         eyebrow="Skills"
         title="Toolbox"
         :lede="`${years}+ years of Unity across mobile, PC and open worlds, plus the languages I picked up along the way.`"
