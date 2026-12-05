@@ -12,22 +12,28 @@
       <div class="contact-grid">
         <form ref="form" class="contact-form card" @submit.prevent="sendEmail" v-reveal>
           <div class="field">
-            <label for="user_name">Full name</label>
-            <input id="user_name" type="text" name="user_name" autocomplete="name" placeholder="Jane Doe" />
+            <label for="contact-name">Full name</label>
+            <input id="contact-name" type="text" name="name" autocomplete="name" maxlength="100" placeholder="Jane Doe" />
           </div>
           <div class="field">
-            <label for="email">Email <span aria-hidden="true">*</span></label>
-            <input id="email" type="email" name="email" autocomplete="email" placeholder="jane@studio.com" required />
+            <label for="contact-email">Email <span aria-hidden="true">*</span></label>
+            <input id="contact-email" type="email" name="email" autocomplete="email" maxlength="254" placeholder="jane@studio.com" required />
           </div>
           <div class="field">
-            <label for="query">Message <span aria-hidden="true">*</span></label>
+            <label for="contact-message">Message <span aria-hidden="true">*</span></label>
             <textarea
-              id="query"
-              name="query"
+              id="contact-message"
+              name="message"
               rows="6"
+              maxlength="5000"
               placeholder="Hi Ajdin, I'm reaching out about…"
               required
             ></textarea>
+          </div>
+          <!-- Spam trap: hidden from people, bots fill it in -->
+          <div class="trap" aria-hidden="true">
+            <label for="contact-website">Website</label>
+            <input id="contact-website" type="text" name="website" tabindex="-1" autocomplete="off" />
           </div>
           <button class="btn btn-primary send" type="submit" :disabled="isSending">
             {{ isSending ? 'Sending…' : 'Send message' }}
@@ -77,7 +83,6 @@
 
 <script setup>
 import { getCurrentInstance, ref } from 'vue'
-import emailjs from '@emailjs/browser'
 import SectionHeader from './SectionHeader.vue'
 import signature from '../assets/signature.webp'
 import { profile } from '../data/profile'
@@ -86,20 +91,25 @@ const form = ref(null)
 const isSending = ref(false)
 const toast = getCurrentInstance().appContext.config.globalProperties.$toast
 
+// Posts the form to the Vercel Function in api/contact.js, which sends the email.
 async function sendEmail() {
   if (isSending.value) return
   isSending.value = true
   try {
-    await emailjs.sendForm(
-      import.meta.env.VITE_SERVICE,
-      import.meta.env.VITE_TEMPLATE,
-      form.value,
-      import.meta.env.VITE_PUBLIC_API,
-    )
-    toast.success('Message sent. Thanks!')
+    const response = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(Object.fromEntries(new FormData(form.value))),
+    })
+    const result = await response.json().catch(() => ({}))
+    if (!response.ok) {
+      toast.error(`${result.error || 'Something went wrong.'} You can also email me at ${profile.email}.`)
+      return
+    }
+    toast.success('Message sent. Thanks, I’ll get back to you soon!')
     form.value.reset()
-  } catch (error) {
-    toast.error(error?.text || 'Something went wrong. Please email me directly.')
+  } catch {
+    toast.error(`Couldn't reach the server. Please email me at ${profile.email}.`)
   } finally {
     isSending.value = false
   }
@@ -167,6 +177,14 @@ textarea:focus {
 .send {
   align-self: flex-start;
   margin-top: 4px;
+}
+
+.trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
 }
 
 .contact-card {
