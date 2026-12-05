@@ -1,11 +1,10 @@
 import { createApp } from 'vue'
+import Toaster from '@meforma/vue-toaster'
 import './style.css'
 import App from './App.vue'
-import veProgress from "vue-ellipse-progress";
-import Toaster from "@meforma/vue-toaster";
+import reveal from './directives/reveal'
 
-const app = createApp(App)
-app.use(veProgress);
-app.use(Toaster);
-
-app.mount('#app');
+createApp(App)
+  .use(Toaster, { position: 'bottom-right' })
+  .directive('reveal', reveal)
+  .mount('#app')

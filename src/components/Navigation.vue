@@ -1,247 +1,214 @@
 <template>
-	<nav class="navbar" :class="{ 'active': isMenuOpen }">
-	  <div class="left">
-		<div class="logo"></div>
+  <header class="nav" :class="{ scrolled: isScrolled, open: isMenuOpen }">
+    <div class="nav-inner container">
+      <a href="#top" class="brand" @click="closeMenu">
+        <img src="/logo.webp" alt="" width="34" height="34" />
+        <span>Ajdin<span class="brand-dot">.</span></span>
+      </a>
 
-	  </div>
-	  <div class="right">
-		<div class="links" :class="{ 'active': isMenuOpen }">
-			<a href="#">HOME</a>
-			<div class="dropdown">
-				<a class="dropbtn" href="#about">ABOUT&nbsp;<i class="fa fa-caret-down"></i>
-				</a>
-				<div class="dropdown-content">
-					<a class="dropdown-link" href="#experience">Experience</a>
-					<a class="dropdown-link" href="#languages">Languages</a>
-		  			<a class="dropdown-link" href="#education">Education</a>
-				</div>
-			</div> 
-			<a class="dropdown-link-mobile" href="#about">ABOUT</a>
-			<a class="dropdown-link-mobile" href="#experience">Experience</a>
-			<a class="dropdown-link-mobile" href="#languages">Languages</a>
-			<a class="dropdown-link-mobile" href="#education">Education</a>
-			<a href="#program">Programming</a>
-			<a href="#unity"><i class="fa-brands fa-unity"></i>&nbsp;Unity</a>
-		  	<a href="#portofolio">Portofolio</a>
-			  <a href="#contact">Contact</a>
-		  	<a href="/Ajdin_Hukic_resume.pdf" class="resume" locale={false}>Resume<i class="fas fa-download"></i></a>
-		</div>
-		<div class="hamburger-menu" @click="toggleMenu">
-		  <div class="bar"></div>
-		  <div class="bar"></div>
-		  <div class="bar"></div>
-		</div>
-	  </div>
-	</nav>
+      <nav id="primary-navigation" class="links" :class="{ open: isMenuOpen }" aria-label="Primary">
+        <a
+          v-for="link in links"
+          :key="link.id"
+          :href="`#${link.id}`"
+          :class="{ active: activeSection === link.id }"
+          :aria-current="activeSection === link.id ? 'true' : null"
+          @click="closeMenu"
+        >{{ link.label }}</a>
+        <a :href="resume" class="btn btn-primary resume" download @click="closeMenu">
+          Resume <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+        </a>
+      </nav>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        :aria-expanded="isMenuOpen"
+        aria-controls="primary-navigation"
+        aria-label="Toggle menu"
+        @click="isMenuOpen = !isMenuOpen"
+      >
+        <i :class="isMenuOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-bars'" aria-hidden="true"></i>
+      </button>
+    </div>
+  </header>
 </template>
-  
-<script>
-export default {
-data() {
-	return {
-	isMenuOpen: false,
-	};
-},
-methods: {
-	toggleMenu() {
-		this.isMenuOpen = !this.isMenuOpen;
-	},
-},
-};
+
+<script setup>
+import { onBeforeUnmount, onMounted, ref } from 'vue'
+
+const props = defineProps({
+  links: { type: Array, required: true },
+  resume: { type: String, required: true },
+})
+
+const isScrolled = ref(false)
+const isMenuOpen = ref(false)
+const activeSection = ref('')
+let sectionObserver
+
+function closeMenu() {
+  isMenuOpen.value = false
+}
+
+function onScroll() {
+  isScrolled.value = window.scrollY > 12
+}
+
+onMounted(() => {
+  onScroll()
+  window.addEventListener('scroll', onScroll, { passive: true })
+
+  // Highlight the link of the section crossing the middle of the viewport
+  sectionObserver = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) activeSection.value = entry.target.id
+      }
+    },
+    { rootMargin: '-45% 0px -50% 0px' },
+  )
+  for (const link of props.links) {
+    const section = document.getElementById(link.id)
+    if (section) sectionObserver.observe(section)
+  }
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', onScroll)
+  sectionObserver?.disconnect()
+})
 </script>
 
 <style scoped>
-/* Updated to use Solar Ember theme variables from :root in App.vue */
-.resume{
-    border: 1px solid rgba(255,107,53,0.10);
-    border-radius: 50px;
-    padding: 10px 25px; /* Adjust the padding as needed */
-    box-sizing: border-box;
-    margin: 0 auto !important;
-    background: linear-gradient(90deg, rgba(255,107,53,0.04), transparent);
-}
-.resume i {
-  margin-left: 10px;
-  color: var(--text);
-}
-.navbar {
-    position: fixed; /* Make the navbar fixed at the top */
-    top: 50px; /* Stick it to the top of the viewport */
-    left: 0;
-    right: 0;
-    z-index: 1000;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    color: var(--text);
-    width: 90%;
-    padding: 10px 20px;
-    border: 1px solid rgb(243, 167, 18, 0.7);
-    background: rgba(13,18,30,0.5);
-    backdrop-filter: blur(10px) saturate(1.1);
-    border-radius: 50px;
-    margin: 0 auto; 
-}
-.left {
-    display: flex;
-    align-items: center;
-    margin-left: 2%;
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 14px 0;
 }
 
-.logo {
-    background-image: url(/src/assets/logo.webp);
-    min-width: 40px;
-    height: 40px;
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center;
-    filter: brightness(1.05) saturate(0.9);
+.nav-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 58px;
+  padding: 0 8px 0 14px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.name {
-    display: flex;
-    flex-direction: column;
-    font-size: 16px;
-    font-weight: 900;
-    text-align: left;
-    margin-left: 15%;
-    color: var(--text);
+.nav.scrolled .nav-inner,
+.nav.open .nav-inner {
+  background: rgba(10, 11, 18, 0.72);
+  border-color: var(--border);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
 }
 
-.right {
-display: flex;
-align-items: center;
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.brand img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.brand-dot {
+  color: var(--accent);
 }
 
 .links {
-    display: flex;
-    list-style: none;
-    transition: transform 0.3s ease-in-out;
-    align-items: center; /* Vertically center the links */
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 
-.links a {
-    line-height: 16px;
-    font-size: 12px;
-    font-weight: 800;
-    text-transform: uppercase;
-    display: flex; /* Allow vertical centering */
-    align-items: center; /* Vertically center the text */
-    color: var(--text);
-    text-decoration: none;
-}
-.links a:hover{
-    color: var(--accent);
-}
-.links a:hover{
-    border-color: var(--accent);
+.links a:not(.btn) {
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
 
-.links.active {
-    display: flex;
-}
-
-.links a {
-    margin: auto 20px;
-    font-size: 16px;
-}
-
-.hamburger-menu {
-display: none;
-flex-direction: column;
-cursor: pointer;
-}
-
-.bar {
-background-color: var(--text);
-height: 3px;
-width: 25px;
-margin: 2px 0;
-}
-.dropdown-content {
-  display: none;
-  position: absolute;
-  z-index: 1;
-  background-color: rgba(15,20,27,0.95);
-  border-radius: 6px;
-  border: 1px solid rgba(107,114,128,0.08);
-}
-.dropdown-content a:hover {
-  background-color: rgba(255,107,53,0.06);
-}
-.dropdown-content a {
-  float: none;
+.links a:not(.btn):hover {
   color: var(--text);
-  margin: 0 auto;
-  padding: 12px 16px;
-  text-decoration: none;
-  background-color: transparent;
-  display: block;
-  text-align: left;
 }
-.dropdown:hover .dropdown-content {
-  display: block;
-}
-.dropdown{
-    display: block;
-}
-.dropdown-link-mobile{
-    display: none !important;
-}
-@media (max-width: 860px) {
-    .navbar{
-        width: 80%;
-    }
-    
-}
-@media (max-width: 680px) {
-    .navbar{
-        width: 80%;
-        position: absolute;
-    }
-    
-}
-@media (max-width: 1250px) {
-    .resume{
-        padding: 5px;
-    }
-    .name {
-        font-size: 14px;
-    }
 
-    .links {
-        flex-direction: column;
-        background: linear-gradient(180deg, rgba(107, 114, 128, 0.5), transparent);
-        border: 1px solid rgba(255,107,53,0.10);
-        border-radius: 0px 0px 15px 15px;
-        border-top: 0px;
-        position: absolute;
-        top: 60px;
-        z-index: 1;
-        padding: 5px;
-        display: none;
-    }
+.links a.active {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.07);
+}
 
-    .hamburger-menu {
-        display: flex;
-    }
+.resume {
+  height: 42px;
+  margin-left: 8px;
+  padding: 0 18px;
+  font-size: 14px;
+}
 
-    .links.active {
-        right: 0;
-        display: flex;
-    }
-    .navbar.active {
-        border-bottom-right-radius: 0px;
-    }
-    .links a {
-        padding: 10px 10px;
-    }
-    .dropdown{
-        display: none;
-    }
-    .dropdown-link-mobile{
-        display: block !important;
-        color: var(--text);
-    }
+.menu-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+  font-size: 17px;
+}
+
+@media (max-width: 960px) {
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .links {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    background: rgba(12, 14, 22, 0.97);
+    box-shadow: var(--shadow);
+  }
+
+  .links.open {
+    display: flex;
+  }
+
+  .links a:not(.btn) {
+    padding: 12px 16px;
+    font-size: 16px;
+  }
+
+  .resume {
+    margin: 6px 0 0;
+    height: 48px;
+  }
 }
 </style>
