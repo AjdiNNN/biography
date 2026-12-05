@@ -81,7 +81,7 @@ export const experience = [
       {
         icon: 'fa-solid fa-mobile-screen',
         title: 'Native iOS & Android',
-        text: 'Custom notification layouts in a native Android plugin, iOS keyboard content types and autofill through a native bridge, foreground notification handling, and Android 16 KB page-size compliance for native libraries.',
+        text: "iOS: an Objective-C plugin that swizzles UIKit's first-responder flow for native keyboard types and autofill, a UNUserNotificationCenter delegate for foreground pushes, and rich localized pushes in a Swift Notification Service Extension. Android: custom notification layouts in a native plugin and 16 KB page-size compliance.",
       },
       {
         icon: 'fa-solid fa-plug',
@@ -246,8 +246,8 @@ export const portfolio = {
       image: '/playtestpro_logo.jpg',
       platform: 'iOS · App Store',
       summary:
-        'The iOS release of BestPlay, built from the same Unity codebase. On the iOS side I worked on native keyboard content types and autofill, foreground notification handling, and opening the mail app from Unity.',
-      tags: ['Unity', 'C#', 'IL2CPP', 'iOS', 'Native plugins'],
+        "The iOS release of BestPlay, built from the same Unity codebase. My iOS work goes into the native layer: an Objective-C plugin that swizzles UIKit's first-responder flow so Unity text fields get native keyboard types and autofill, thread-safe with os_unfair_lock; a UNUserNotificationCenter delegate that controls how pushes are presented while the app is open and hands their data to Unity; rich, localized notification types in a Swift Notification Service Extension; and Xcode post-build processing.",
+      tags: ['Unity', 'C#', 'iOS', 'Objective-C', 'Swift', 'UIKit', 'UserNotifications'],
       link: { label: 'View on the App Store', url: 'https://apps.apple.com/app/playtest-pro-by-bestplay/id6503697761', icon: 'fa-brands fa-app-store-ios' },
     },
     {

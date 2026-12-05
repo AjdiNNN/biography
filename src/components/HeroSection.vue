@@ -37,7 +37,7 @@
         </div>
         <div class="float-card ai">
           <i class="fa-brands fa-unity" aria-hidden="true"></i>
-          <span><strong>Unity</strong> · iOS & Android</span>
+          <span><strong>Unity</strong> · All platforms</span>
         </div>
       </div>
     </div>
