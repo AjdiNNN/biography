@@ -91,7 +91,7 @@ export const experience = [
       {
         icon: 'fa-solid fa-gauge-high',
         title: 'Performance',
-        text: 'Frame pacing and smoother scrolling, 120 Hz on Android, sprite atlasing, and culling so only what is on screen animates.',
+        text: 'Frame pacing and smoother scrolling, sprite atlasing, and culling so only what is on screen animates.',
       },
       {
         icon: 'fa-solid fa-screwdriver-wrench',
