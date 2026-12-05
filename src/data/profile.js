@@ -41,7 +41,7 @@ export const about = {
   paragraphs: [
     "I'm a Unity engineer from Zenica, Bosnia and Herzegovina. I've played games for as long as I can remember, and I've been making them for almost as long.",
     'I started out modding multiplayer games: running servers, writing server scripts, and making 3D models, maps and animations for mods. In primary school I competed in programming competitions and received the Golden Gear as one of the best technology students in the country. In high school I picked up Unity, 3D modelling and animation, and kept going.',
-    'Today I build live-ops features for a rewards app on iOS and Android. I care most about what players feel: smooth animations, rewards that always arrive, and screens that look right in every language.',
+    'Today I build live-ops features for BestPlay, the rewards app and companion app for Bluetile games. I care most about what players feel: smooth animations, rewards that always arrive, and screens that look right in every language.',
   ],
   focus: ['Gameplay systems', 'Live-ops features', 'UI & animation', 'Editor tooling', 'Performance'],
 }
@@ -56,7 +56,7 @@ export const experience = [
     mark: 'BP',
     current: true,
     summary:
-      'Bluetile builds BestPlay, a mobile rewards app on Android and iOS (where it ships as Playtest Pro). I work across its Unity / IL2CPP client: features end to end, backend integration, native plugins, performance and editor tooling.',
+      'BestPlay is a rewards app and the companion app for Bluetile games, on Android and iOS (where it ships as Playtest Pro). I work across its Unity / IL2CPP client: features end to end, backend integration, native plugins, performance and editor tooling.',
     highlights: [
       {
         icon: 'fa-solid fa-server',
@@ -235,7 +235,7 @@ export const portfolio = {
       image: '/bestplay_logo.png',
       platform: 'Android · Google Play',
       summary:
-        'A mobile rewards app where players earn by playing games. I work on its Unity / IL2CPP client: server-driven features, the reward and animation pipeline, native Android plugins, performance and editor tooling.',
+        'A rewards app and the companion app for Bluetile games. I work on its Unity / IL2CPP client: server-driven features, the reward and animation pipeline, native Android plugins, performance and editor tooling.',
       tags: ['Unity', 'C#', 'IL2CPP', 'Android', 'Firebase'],
       link: { label: 'View on Google Play', url: 'https://play.google.com/store/apps/details?id=com.bestplay.app', icon: 'fa-brands fa-google-play' },
     },

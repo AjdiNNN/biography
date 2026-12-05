@@ -5,7 +5,7 @@
         index="02"
         eyebrow="Experience"
         title="Where I've built games"
-        lede="Four studios, from freelance mobile games and an open-world fitness game to live-ops features in a mobile rewards app."
+        lede="Four studios, from freelance mobile games and an open-world fitness game to live-ops features in a rewards and companion app for mobile games."
       />
 
       <ol class="timeline">
