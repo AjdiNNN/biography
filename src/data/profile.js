@@ -56,7 +56,7 @@ export const experience = [
     mark: 'BP',
     current: true,
     summary:
-      'Bluetile builds BestPlay, a mobile rewards app on Android and iOS (where it ships as Playtest Pro). I work across its Unity 6 / IL2CPP client: features end to end, backend integration, native plugins, performance and editor tooling.',
+      'Bluetile builds BestPlay, a mobile rewards app on Android and iOS (where it ships as Playtest Pro). I work across its Unity / IL2CPP client: features end to end, backend integration, native plugins, performance and editor tooling.',
     highlights: [
       {
         icon: 'fa-solid fa-server',
@@ -99,7 +99,7 @@ export const experience = [
         text: 'Unity editor tools for the team: a mock-server window that intercepts and merges backend responses with shareable presets, toolbar utilities, a localization overflow checker, and a UI exporter that renders layered screens for a web preview tool. Editor automation with Claude Code over MCP.',
       },
     ],
-    tags: ['Unity 6', 'C#', 'IL2CPP', 'iOS', 'Android', 'Firebase', 'Remote Config', 'REST', 'UniTask', 'DOTween', 'Node.js', 'Docker', 'KTX2'],
+    tags: ['Unity', 'C#', 'IL2CPP', 'iOS', 'Android', 'Firebase', 'Remote Config', 'REST', 'UniTask', 'DOTween', 'Node.js', 'Docker', 'KTX2'],
     links: [
       { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.bestplay.app', icon: 'fa-brands fa-google-play' },
       { label: 'App Store', url: 'https://apps.apple.com/app/playtest-pro-by-bestplay/id6503697761', icon: 'fa-brands fa-app-store-ios' },
@@ -210,7 +210,7 @@ export const programmingLanguages = [
 ]
 
 export const tools = [
-  'Unity 6', 'IL2CPP', 'Unity DOTS', 'Shader Graph', 'HLSL', 'VFX Graph', 'Addressables', 'DOTween', 'UniTask',
+  'Unity', 'IL2CPP', 'Unity DOTS', 'Shader Graph', 'HLSL', 'VFX Graph', 'Addressables', 'DOTween', 'UniTask',
   'Firebase', 'AppLovin MAX', 'Git', 'Docker', 'GCP Cloud Run', 'Claude Code', 'Figma',
 ]
 
@@ -235,8 +235,8 @@ export const portfolio = {
       image: '/bestplay_logo.png',
       platform: 'Android · Google Play',
       summary:
-        'A mobile rewards app where players earn by playing games. I work on its Unity 6 / IL2CPP client: server-driven features, the reward and animation pipeline, native Android plugins, performance and editor tooling.',
-      tags: ['Unity 6', 'C#', 'IL2CPP', 'Android', 'Firebase'],
+        'A mobile rewards app where players earn by playing games. I work on its Unity / IL2CPP client: server-driven features, the reward and animation pipeline, native Android plugins, performance and editor tooling.',
+      tags: ['Unity', 'C#', 'IL2CPP', 'Android', 'Firebase'],
       link: { label: 'View on Google Play', url: 'https://play.google.com/store/apps/details?id=com.bestplay.app', icon: 'fa-brands fa-google-play' },
     },
     {
@@ -247,7 +247,7 @@ export const portfolio = {
       platform: 'iOS · App Store',
       summary:
         'The iOS release of BestPlay, built from the same Unity codebase. On the iOS side I worked on native keyboard content types and autofill, foreground notification handling, and opening the mail app from Unity.',
-      tags: ['Unity 6', 'C#', 'IL2CPP', 'iOS', 'Native plugins'],
+      tags: ['Unity', 'C#', 'IL2CPP', 'iOS', 'Native plugins'],
       link: { label: 'View on the App Store', url: 'https://apps.apple.com/app/playtest-pro-by-bestplay/id6503697761', icon: 'fa-brands fa-app-store-ios' },
     },
     {

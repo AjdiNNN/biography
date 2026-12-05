@@ -33,11 +33,11 @@
         <div class="float-card now">
           <span class="float-label">Now</span>
           <strong>BestPlay · Bluetile</strong>
-          <span>Live-ops features in Unity 6</span>
+          <span>Live-ops features in Unity</span>
         </div>
         <div class="float-card ai">
           <i class="fa-brands fa-unity" aria-hidden="true"></i>
-          <span><strong>Unity 6</strong> · iOS & Android</span>
+          <span><strong>Unity</strong> · iOS & Android</span>
         </div>
       </div>
     </div>
