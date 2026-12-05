@@ -5,7 +5,7 @@
         index="02"
         eyebrow="Experience"
         title="Where I've built games"
-        lede="Four studios, from freelance mobile games and an open-world fitness game to live-ops features in a rewards and companion app for mobile games."
+        lede="Four studios, from freelance mobile games and an open-world fitness game to a rewards and companion app I build from client to backend."
       />
 
       <ol class="timeline">
@@ -40,13 +40,16 @@
 
             <p class="job-summary">{{ job.summary }}</p>
 
-            <div v-if="job.highlights" class="highlights">
-              <div v-for="highlight in job.highlights" :key="highlight.title" class="highlight">
-                <span class="highlight-icon"><i :class="highlight.icon" aria-hidden="true"></i></span>
-                <h4>{{ highlight.title }}</h4>
-                <p>{{ highlight.text }}</p>
+            <section v-for="group in job.highlightGroups" :key="group.title" class="highlight-group">
+              <h4 class="group-title">{{ group.title }}</h4>
+              <div class="highlights">
+                <div v-for="highlight in group.items" :key="highlight.title" class="highlight">
+                  <span class="highlight-icon"><i :class="highlight.icon" aria-hidden="true"></i></span>
+                  <h4>{{ highlight.title }}</h4>
+                  <p>{{ highlight.text }}</p>
+                </div>
               </div>
-            </div>
+            </section>
 
             <ul v-if="job.points" class="points">
               <li v-for="point in job.points" :key="point">{{ point }}</li>
@@ -224,11 +227,34 @@ import { experience } from '../data/profile'
   line-height: 1.75;
 }
 
+.highlight-group {
+  margin-top: 28px;
+}
+
+.group-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.group-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
 .highlights {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
-  margin-top: 26px;
 }
 
 .highlight {

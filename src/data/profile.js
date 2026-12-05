@@ -10,7 +10,7 @@ export const profile = {
   birthDate: import.meta.env.VITE_BIRTH_DATE,
   unitySince: '2017-12-01',
   headline:
-    'I build games and live-ops features in Unity, from gameplay systems and shaders to the reward loops players come back for. Right now I build BestPlay at Bluetile.',
+    "I build games in Unity end to end: gameplay systems, UI and shaders, the native iOS and Android layer, the tools teams build with, and the backend services behind them. Right now I'm building BestPlay at Bluetile.",
   socials: [
     { label: 'GitHub', url: 'https://github.com/AjdiNNN', icon: 'fa-brands fa-github' },
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/ajdin-huki%C4%87-720243203/', icon: 'fa-brands fa-linkedin-in' },
@@ -41,9 +41,10 @@ export const about = {
   paragraphs: [
     "I'm a Unity engineer from Zenica, Bosnia and Herzegovina. I've played games for as long as I can remember, and I've been making them for almost as long.",
     'I started out modding multiplayer games: running servers, writing server scripts, and making 3D models, maps and animations for mods. In primary school I competed in programming competitions and received the Golden Gear as one of the best technology students in the country. In high school I picked up Unity, 3D modelling and animation, and kept going.',
-    'Today I build live-ops features for BestPlay, the rewards app and companion app for Bluetile games. I care most about what players feel: smooth animations, rewards that always arrive, and screens that look right in every language.',
+    'Today I work across the whole of BestPlay, the rewards app and companion app for Bluetile games: the Unity client, its native iOS and Android plugins, the Rails backend and the web tools behind it. I care most about what players feel: smooth animations, rewards that always arrive, and screens that look right in every language.',
+    "I've worked with AI tools since ChatGPT's early days in late 2022, at university and at Black Top Games. Today Claude Code and ChatGPT are part of my daily workflow, from planning and code review to driving the Unity Editor.",
   ],
-  focus: ['Gameplay systems', 'Live-ops features', 'UI & animation', 'Editor tooling', 'Performance'],
+  focus: ['Gameplay systems', 'Performance & optimization', 'UI & animation', 'Native iOS & Android', 'Tools & pipelines', 'Backend services', 'Live-ops'],
 }
 
 export const experience = [
@@ -56,50 +57,70 @@ export const experience = [
     mark: 'BP',
     current: true,
     summary:
-      'BestPlay is a rewards app and the companion app for Bluetile games, on Android and iOS (where it ships as Playtest Pro). I work across its Unity / IL2CPP client: features end to end, backend integration, native plugins, performance and editor tooling.',
-    highlights: [
+      'BestPlay is a rewards app and the companion app for Bluetile games, on Android and iOS (where it ships as Playtest Pro). I work across the whole product: the Unity / IL2CPP client, native iOS and Android plugins, the Ruby on Rails backend and its web tools, and the cloud services that feed the app its content.',
+    highlightGroups: [
       {
-        icon: 'fa-solid fa-server',
-        title: 'Server-driven features',
-        text: 'Time-limited events and progression systems built end to end: REST API integration, lifecycles modelled as state machines, configuration through Remote Config, runtime-downloaded themes with localization overrides, push notifications and deep-link routing.',
+        title: 'Unity client',
+        items: [
+          {
+            icon: 'fa-solid fa-server',
+            title: 'Server-driven features',
+            text: 'Time-limited events and progression systems built end to end: a REST API layer, lifecycles modelled as state machines, Remote Config flags and A/B variants, themes and localization downloaded and prefetched at runtime, push notifications, deep-link routing, and analytics events for every step.',
+          },
+          {
+            icon: 'fa-solid fa-layer-group',
+            title: 'Reward & animation pipeline',
+            text: 'Rewrote the reward flow around the backend as the single source of truth: an async queue with idempotent claims, ordered animation playback, and race-free handling of coroutines, app resume and screen changes. Tracked down app freezes caused by circular waits and by coroutine timers copied by value.',
+          },
+          {
+            icon: 'fa-solid fa-table-list',
+            title: 'UI engineering',
+            text: 'Pooled scroll lists with pinned rows, animated counters and rank transitions, particle-driven UI feedback (UIParticle, DOTween), safe-area aware layouts, and TextMesh Pro font assets extended for Cyrillic and other scripts across 30+ languages.',
+          },
+          {
+            icon: 'fa-solid fa-file-image',
+            title: 'Texture compression pipeline',
+            text: 'An event-driven Cloud Run service (Node.js, Docker) converts every uploaded image to GPU-compressed KTX2 (Basis Universal), with alerting and a backfill script. In Unity: URL derivation, async download and transcoding, HTTP revalidation, caching, prefetching and PNG fallback, for smaller downloads and less GPU memory.',
+          },
+          {
+            icon: 'fa-solid fa-mobile-screen',
+            title: 'Native iOS & Android',
+            text: "iOS: an Objective-C plugin that swizzles UIKit's first-responder flow for native keyboard types and autofill, a UNUserNotificationCenter delegate for foreground pushes, and rich localized pushes in a Swift Notification Service Extension. Android: a Java notification plugin with custom RemoteViews layouts and progress bars, and 16 KB page-size compliance.",
+          },
+          {
+            icon: 'fa-solid fa-gauge-high',
+            title: 'Performance',
+            text: 'Profiling-led work on frame pacing and scroll smoothness (Android Optimized Frame Pacing), sprite atlasing, culling off-screen animation, and lighter texture loading on low-end phones.',
+          },
+          {
+            icon: 'fa-solid fa-plug',
+            title: 'Third-party integrations',
+            text: 'Payout provider integrations end to end: API flows, web-based account linking, searchable provider lists and localized transaction history, plus install attribution and analytics events wired through the backend.',
+          },
+          {
+            icon: 'fa-solid fa-screwdriver-wrench',
+            title: 'Editor tooling',
+            text: 'A mock-server window that intercepts and merges backend responses with shareable presets, toolbar utilities, a localization overflow checker, and an exporter that turns Unity UI screens into layered JSON/PNG kits for the web theme editor. Editor automation with Claude Code over MCP and the Unity CLI.',
+          },
+        ],
       },
       {
-        icon: 'fa-solid fa-layer-group',
-        title: 'Reward & animation pipeline',
-        text: 'Re-architected the reward pipeline around the backend as the single source of truth: an async queue with idempotent claims, ordered animation playback, and race-free handling of coroutines, app resume and screen changes.',
-      },
-      {
-        icon: 'fa-solid fa-table-list',
-        title: 'UI engineering',
-        text: 'Pooled scroll lists with pinned rows, animated counters and transitions, particle-driven UI feedback with UIParticle and DOTween, and layouts that hold up across device sizes, safe areas and languages.',
-      },
-      {
-        icon: 'fa-solid fa-file-image',
-        title: 'Texture compression pipeline',
-        text: 'Server-side KTX2 (Basis Universal) compression for remote images on a containerized Node.js service, with client-side transcoding, caching, HTTP revalidation and PNG fallback. Smaller downloads and less GPU memory.',
-      },
-      {
-        icon: 'fa-solid fa-mobile-screen',
-        title: 'Native iOS & Android',
-        text: "iOS: an Objective-C plugin that swizzles UIKit's first-responder flow for native keyboard types and autofill, a UNUserNotificationCenter delegate for foreground pushes, and rich localized pushes in a Swift Notification Service Extension. Android: custom notification layouts in a native plugin and 16 KB page-size compliance.",
-      },
-      {
-        icon: 'fa-solid fa-plug',
-        title: 'Third-party integrations',
-        text: 'Payout provider integrations end to end: API flows, web-based account linking, searchable provider lists and localized transaction history.',
-      },
-      {
-        icon: 'fa-solid fa-gauge-high',
-        title: 'Performance',
-        text: 'Frame pacing and smoother scrolling, sprite atlasing, and culling so only what is on screen animates.',
-      },
-      {
-        icon: 'fa-solid fa-screwdriver-wrench',
-        title: 'Editor tooling',
-        text: 'Unity editor tools for the team: a mock-server window that intercepts and merges backend responses with shareable presets, toolbar utilities, a localization overflow checker, and a UI exporter that renders layered screens for a web preview tool. Editor automation with Claude Code over MCP.',
+        title: 'Backend & web tools',
+        items: [
+          {
+            icon: 'fa-solid fa-palette',
+            title: 'Web theme editor (Ruby on Rails, JavaScript)',
+            text: 'An admin web app for designing and publishing remote UI themes. Its canvas preview re-renders the exported Unity screens in the browser, down to TextMesh Pro text, outlines, shadows, gradients and flipbook sprites. It adds undo/redo, drafts with versioned publishing, zip import with validation, locks against concurrent edits, and CDN cache purging.',
+          },
+          {
+            icon: 'fa-solid fa-language',
+            title: 'LLMs in production tooling',
+            text: 'AI translation of UI texts and push notifications with RubyLLM and OpenAI models, AI-generated theme design drafts with image models, and an admin page to choose models and reasoning effort. Everything runs as Sidekiq jobs within platform time limits, covered by RSpec and JavaScript tests.',
+          },
+        ],
       },
     ],
-    tags: ['Unity', 'C#', 'IL2CPP', 'iOS', 'Android', 'Firebase', 'Remote Config', 'REST', 'UniTask', 'DOTween', 'Node.js', 'Docker', 'KTX2'],
+    tags: ['Unity', 'C#', 'IL2CPP', 'iOS', 'Android', 'Objective-C', 'Swift', 'Java', 'Ruby on Rails', 'Sidekiq', 'JavaScript', 'Node.js', 'Docker', 'Firebase', 'KTX2', 'OpenAI API'],
     links: [
       { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.bestplay.app', icon: 'fa-brands fa-google-play' },
       { label: 'App Store', url: 'https://apps.apple.com/app/playtest-pro-by-bestplay/id6503697761', icon: 'fa-brands fa-app-store-ios' },
@@ -153,44 +174,44 @@ export const experience = [
 
 export const unityExpertise = [
   {
-    icon: 'fa-solid fa-tower-broadcast',
-    title: 'Live-ops & monetization',
-    text: 'Server-driven features, Remote Config flags and A/B tests, ad mediation, push notifications, deep links and analytics instrumentation.',
+    icon: 'fa-solid fa-gauge-high',
+    title: 'Performance & optimization',
+    text: 'Profiling on device with Unity Profiler and Windows Performance Analyzer, frame pacing, memory budgets, GPU texture compression (KTX2), sprite atlases, pooling and culling, and Unity DOTS for large open worlds.',
   },
   {
-    icon: 'fa-solid fa-globe',
-    title: 'Open worlds & performance',
-    text: 'Unity DOTS, custom vegetation and environment rendering, and profiling with Unity Profiler and Windows Performance Analyzer.',
+    icon: 'fa-solid fa-mobile-screen',
+    title: 'Mobile & native platforms',
+    text: 'iOS and Android plugins in Objective-C, Swift and Java, push notifications, IL2CPP builds, and store and platform requirements such as Android 16 KB pages.',
+  },
+  {
+    icon: 'fa-solid fa-tower-broadcast',
+    title: 'Live-ops & data-driven design',
+    text: 'Server-driven features, Remote Config flags and A/B tests, content and themes delivered at runtime, ad mediation, deep links and analytics instrumentation.',
   },
   {
     icon: 'fa-solid fa-network-wired',
-    title: 'Multiplayer',
-    text: 'Socket connections to backend services, server connection and player display, and real-time multiplayer with Unity networking.',
+    title: 'Multiplayer & backend',
+    text: 'Real-time multiplayer with Unity networking and socket.io, REST APIs, and server work in Ruby on Rails and Node.js.',
   },
   {
     icon: 'fa-solid fa-pen-nib',
     title: 'UI & animation',
-    text: 'Animated UI systems, particle-driven feedback, pooled scroll lists, and responsive layouts for every screen size and language.',
+    text: 'Animated UI systems, particle-driven feedback, pooled scroll lists, TextMesh Pro, and responsive layouts for every screen size and language.',
   },
   {
     icon: 'fa-solid fa-burst',
-    title: 'VFX & shaders',
-    text: 'VFX Graph and particle systems, plus custom shaders in Shader Graph and HLSL.',
+    title: 'Rendering, VFX & shaders',
+    text: 'Custom vegetation and environment rendering, Shader Graph and HLSL, VFX Graph and particle systems.',
+  },
+  {
+    icon: 'fa-solid fa-gears',
+    title: 'Tools, pipelines & automation',
+    text: 'Editor tools for artists, QA and developers, CI build automation, cloud content pipelines, and AI-assisted development with Claude Code and ChatGPT.',
   },
   {
     icon: 'fa-solid fa-gamepad',
     title: 'Gameplay systems',
     text: 'Procedural 2D worlds with day/night cycles, hex-based turn-based strategy with procedural maps, inventories and accelerometer motion controls.',
-  },
-  {
-    icon: 'fa-solid fa-gears',
-    title: 'Tools & pipelines',
-    text: 'Editor tools for artists, QA and developers, build automation with DevOps, and cloud services that feed the game its content.',
-  },
-  {
-    icon: 'fa-solid fa-mobile-screen',
-    title: 'Native mobile',
-    text: 'iOS and Android plugins, custom notification layouts, native keyboards and autocomplete, IL2CPP and platform compliance.',
   },
 ]
 
@@ -210,8 +231,9 @@ export const programmingLanguages = [
 ]
 
 export const tools = [
-  'Unity', 'IL2CPP', 'Unity DOTS', 'Shader Graph', 'HLSL', 'VFX Graph', 'Addressables', 'DOTween', 'UniTask',
-  'Firebase', 'AppLovin MAX', 'Git', 'Docker', 'GCP Cloud Run', 'Claude Code', 'Figma',
+  'Unity', 'IL2CPP', 'Unity DOTS', 'Shader Graph', 'HLSL', 'VFX Graph', 'Addressables', 'TextMesh Pro', 'DOTween', 'UniTask',
+  'Objective-C', 'Swift', 'Java', 'Ruby on Rails', 'Sidekiq', 'Node.js', 'Firebase', 'AppLovin MAX', 'Git', 'Docker',
+  'GCP Cloud Run', 'Heroku', 'OpenAI API', 'Claude Code', 'ChatGPT', 'Figma',
 ]
 
 export const education = [
@@ -235,7 +257,7 @@ export const portfolio = {
       image: '/bestplay_logo.png',
       platform: 'Android · Google Play',
       summary:
-        'A rewards app and the companion app for Bluetile games. I work on its Unity / IL2CPP client: server-driven features, the reward and animation pipeline, native Android plugins, performance and editor tooling.',
+        'A rewards app and the companion app for Bluetile games. I work across the product: the Unity / IL2CPP client, native Android plugins, the Rails backend and web tools, and the cloud pipeline that serves its images.',
       tags: ['Unity', 'C#', 'IL2CPP', 'Android', 'Firebase'],
       link: { label: 'View on Google Play', url: 'https://play.google.com/store/apps/details?id=com.bestplay.app', icon: 'fa-brands fa-google-play' },
     },

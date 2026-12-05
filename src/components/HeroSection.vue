@@ -33,11 +33,11 @@
         <div class="float-card now">
           <span class="float-label">Now</span>
           <strong>BestPlay · Bluetile</strong>
-          <span>Live-ops features in Unity</span>
+          <span>Unity client, native plugins &amp; backend</span>
         </div>
         <div class="float-card ai">
           <i class="fa-brands fa-unity" aria-hidden="true"></i>
-          <span><strong>Unity</strong> · All platforms</span>
+          <span><strong>Gameplay</strong> · Performance · Tooling</span>
         </div>
       </div>
     </div>
@@ -62,7 +62,7 @@ const stats = computed(() => [
   { value: `${yearsSince(profile.unitySince)}+`, label: 'Years building with Unity' },
   { value: String(experience.length), label: 'Studios, from freelance to live-ops' },
   { value: 'Mobile + PC', label: 'Platforms shipped' },
-  { value: 'Live-ops', label: 'Server-driven features in production' },
+  { value: 'Full stack', label: 'Unity, native, backend & tools' },
 ])
 </script>
 

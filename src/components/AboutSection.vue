@@ -2,7 +2,7 @@
   <section id="about" class="section">
     <div class="container">
       <SectionHeader index="01" eyebrow="About">
-        From game mods to <span class="gradient-text">live-ops</span>
+        From game mods to <span class="gradient-text">shipped games</span>
       </SectionHeader>
 
       <div class="about-grid">
